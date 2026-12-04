@@ -1,6 +1,8 @@
 # Alex's Portfolio
 My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Diego.
 
+- Class 4: [First steps with R](class04/class04.md)
+
 - Class 5: [Data viz with ggplot](class05/class05.md)
 
 - Class 6: [R functions, CRAN and Bioconductor](class06/class06qmd.md)
