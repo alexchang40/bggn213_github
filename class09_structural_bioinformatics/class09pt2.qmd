@@ -3,6 +3,7 @@ title: "Class 09: Part 2, Comparative Structure Analysis"
 author: "Alex"
 format: html
 editor: visual
+prefer-html: true
 ---
 
 ## Background

@@ -2,6 +2,7 @@
 title: "Class 09: Structural Bioinformatics"
 format: html
 editor: visual
+prefer-html: true 
 ---
 
 ## Background:
