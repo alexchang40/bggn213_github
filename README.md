@@ -13,7 +13,7 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 
 - Class 10: [Halloween Mini Project](class10_halloween_mini/class10.md)
 
-- Class 11: [AlphaFold Structural Bioinformatics (Pt 2)](class11/class11.md)
+- Class 11: [AlphaFold Structural Bioinformatics (Pt 2)](class11/class11alphafold.md)
 
 - Class 12: [Transcriptomics, RNA-Seq analysis](class11/class11.md)
 
