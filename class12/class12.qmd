@@ -1,0 +1,198 @@
+---
+title: "Class 12: RNA Seq"
+author: "Alex"
+format: pdf
+editor: visual
+---
+
+## Background: 
+
+The data for this hands-on session comes from a published RNA-seq experiment where airway smooth muscle cells were treated with dexamethasone, a synthetic glucocorticoid steroid with anti-inflammatory effects.
+
+## Data Import
+
+```{r}
+# Complete the missing code
+counts <- read.csv("airway_scaledcounts.csv", row.names=1)
+metadata <-  read.csv("airway_metadata.csv")
+```
+
+```{r}
+head(counts)
+head(metadata)
+```
+
+> Q1. How many genes are in this dataset?
+
+```{r}
+nrow(counts)
+```
+
+> Q2. How many total samples (experiments) and of those how many "control" samples are there?
+
+```{r}
+nrow(metadata)
+sum(metadata$dex == "control")
+#table(metadata$dex)
+```
+
+## Analysis
+
+Let's extract out just the "control" samples and the "treated" samples into different data.frames
+
+```{r}
+control.inds <- metadata$dex == "control"
+control.counts <- (counts[ , control.inds])
+
+treated.inds <- metadata$dex =="treated"
+treated.counts <- (counts[ , treated.inds])
+```
+
+```{r}
+control.mean <- rowMeans( control.counts )
+treated.mean <- rowMeans( treated.counts )
+
+meancounts <- data.frame(control.mean, treated.mean)
+```
+
+```{r}
+plot(meancounts, log = "xy")
+```
+
+```{r}
+library(ggplot2)
+```
+
+```{r}
+ggplot(meancounts) +
+  aes(control.mean, treated.mean) +
+  geom_point(alpha = 0.2)
+```
+
+We often use the concept of "fold-change" which is just the lgo fraction of treated control
+
+```{r}
+meancounts$log2fc <- log2(meancounts$treated.mean/
+                          meancounts$control.mean)
+
+head(meancounts)
+```
+
+The odd NaN and -Inf values in here are all due to the zero count genes that we need to remove before doing any real analysis -> remove them
+
+```{r}
+to.keep <- rowSums(meancounts[,1:2]) > 10
+mycounts <- meancounts[to.keep, ]
+```
+
+> Q. How many genes do we have left after filtering the data?
+
+```{r}
+nrow(mycounts)
+```
+
+> Q. How many genes are "up regulated" with a log2fc >= +2?
+
+```{r}
+sum(mycounts$log2fc>=2)
+```
+
+> Q. How many are "down regulated with a log2fc <= -2?
+
+```{r}
+sum(mycounts$log2fc<=-2)
+```
+
+## DESeq analysis
+
+Let's do this properly and put some stats behind these numbers:
+
+```{r, message = F}
+library(DESeq2)
+```
+
+For DESeq we need to supply 3 things in a very specific data structure: 
+
+- countData (our counts)
+- colData (our metadata)
+- design (the setup of our experiments)
+
+```{r}
+dds <- DESeqDataSetFromMatrix(countData = counts,
+                              colData = metadata,
+                              design = ~dex)
+```
+
+```{r}
+dds <- DESeq(dds)
+```
+
+```{r}
+res <- results(dds)
+head(res)
+```
+
+## Summary results figure
+
+A common summary figure combines log2 fold changes with adjusted P-values and is called a Volcano plot:
+
+```{r}
+ggplot(res) +
+  aes(log2FoldChange, -log(padj)) +
+  geom_point() +
+  geom_vline(xintercept = c( +2, -2), col = "red") +
+  geom_hline(yintercept = -log(0.05), col = "blue")
+```
+
+Let's add some color
+
+```{r}
+my_cols <-rep("gray", nrow(res))
+my_cols [ res$log2FoldChange >= +2] <- "pink"
+my_cols [ res$log2FoldChange <= -2] <- "purple"
+my_cols [ res$padj >= 0.05] <- "gray"
+
+ggplot(res) +
+  aes(log2FoldChange, -log(padj)) +
+  geom_point(color = my_cols, alpha = 0.5) +
+  geom_vline(xintercept = c( +2, -2), col = "red") +
+  geom_hline(yintercept = -log(0.05), col = "blue")
+```
+
+## Adding annotation data
+
+```{r}
+library("AnnotationDbi")
+library("org.Hs.eg.db")
+```
+
+```{r}
+columns(org.Hs.eg.db)
+```
+
+```{r}
+res$symbol <- mapIds(org.Hs.eg.db,
+                     keys = rownames(res), # current IDS
+                     keytype = "ENSEMBL",  # current ID format
+                     column = "SYMBOL")    # new format to map to
+```
+
+```{r}
+res$genename <- mapIds(org.Hs.eg.db,
+                       keys = rownames(res), # current IDS
+                       keytype = "ENSEMBL",  # current ID format
+                       column = "GENENAME")    # new format to map to
+
+res$entrez <-mapIds(org.Hs.eg.db,
+                     keys = rownames(res), # current IDS
+                     keytype = "ENSEMBL",  # current ID format
+                     column = "ENTREZID")    # new format to map to
+
+head(res)
+```
+
+## Save our results
+
+```{r}
+write.csv(res, file = "11.06.2026_DESeq_results")
+```

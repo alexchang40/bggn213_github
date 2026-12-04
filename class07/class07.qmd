@@ -1,0 +1,195 @@
+---
+title: "Class 07: Machine Learning 1"
+author: "Alex Chang"
+format: pdf
+editor: visual
+---
+
+## Background
+
+Today, we explored some unsupervised ML methods that are very popular in bioinformatics, including clustering and dimensionality reduction methods.
+
+## K-means clustering
+
+kmeans clustering is the most widely used method of clustering: k stands for the number of groups (clusters) that the user wants to define
+
+The main function in "base R" is `kmeans()`.
+
+Before going too deep let's make up some data to cluster where we know what the answer should be. For this we can use the `rnorm()` function
+
+```{r}
+rnorm(10)
+```
+
+```{r}
+hist(rnorm(10000))
+```
+
+> Q. Return 30 numbers centered at +3 and another 30 centered at -3:
+
+```{r}
+x <- c(rnorm(30, mean =3),
+       rnorm(30, mean = -3))
+z <- cbind(x = x, y = rev(x))
+z
+```
+
+```{r}
+plot(z)
+```
+
+```{r}
+k <- kmeans(z, centers = 2)
+k
+```
+
+> Q. How do you get at the main clustering result (i.e. the "clustering vector" aka "membership vector" or "cluster")
+
+```{r}
+k$cluster
+```
+
+> Q. Make a results figure showing our data colored by cluster membership and bonus points add the cluster centers in a different color.
+
+```{r}
+plot(z, col = k$cluster)
+points(k$centers, col = "magenta", pch = 16)
+```
+
+> Q. Run K-means again and cluster into 4 grps and show the results figure as above
+
+```{r}
+k2 <-kmeans(z, 4)
+k2
+```
+
+```{r}
+plot(z, col = k2$cluster)
+points(k2$centers, col = "magenta", pch = 16)
+```
+
+> Q. Run kmeans with different values of `centers` between 1 and 10
+
+```{r}
+ans <- NULL
+for(i in 1:10) {
+  k <- kmeans(z, centers = i)
+  ans <- c(ans, k$tot.withinss)
+}
+```
+
+```{r}
+ans
+```
+
+```{r}
+plot(ans, type = "o")
+```
+
+## Hierarchical Clustering
+
+The main function for Hierarchical Clustering in base R is called `hclust()`.
+
+This function does not take our "raw" data for clustering directly; rather youmust provide it with a "distance/dissimilarity matrix" 
+
+```{r}
+d <- dist(z)
+hc <- hclust(d)
+```
+
+```{r}
+plot(hc)
+abline(h=8, col = "red")
+```
+
+We can "cut" our tree/dendrogram at a given height to yield groupings (clusters). In R we do this with the `cutree()`
+
+```{r}
+cutree(hc, h = 8)
+```
+
+We can also run `cutree()` with `k = 2` instead of a give `h=` height value.
+
+```{r}
+grps <- cutree(hc, k = 2)
+grps
+```
+
+> Q. Make a results figure of our data `z` colored by our HIerarchical Clustering results:
+
+```{r}
+plot(z, col = grps)
+```
+
+## Principal Component Analysis
+
+Here we play with some data on the unhealthy eating habits of folks from the UK.
+The data have maximum variance along PC1, then PC2, etc
+
+```{r}
+url <- "https://tinyurl.com/UK-foods"
+x <- read.csv(url, row.names = 1)
+x
+```
+```{r}
+barplot(as.matrix(x), beside=F, col=rainbow(nrow(x)))
+```
+
+A plot that is somewhat useful is a pairs plot:
+
+```{r}
+pairs(x, col=rainbow(nrow(x)), pch=16)
+```
+
+**pheatmap** is a package that allows us to create a heatmap; we can install with `install.packages("pheatmap")`
+
+```{r}
+library(pheatmap)
+
+pheatmap(x)
+```
+
+## PCA is efficient for identifying relationships
+
+The main function in "base R" for PCA is calle `prcomp()`
+
+For this function, we will want to take the transpose of our data so we analyze the foods
+
+```{r}
+pca <- prcomp ( t(x))
+```
+
+We can see how well our PCs are doing:
+```{r}
+summary(pca)
+```
+
+```{r}
+library(ggplot2)
+```
+
+Let's make our main PC plot results figure (also called other things in different settings)
+```{r}
+country_colors <- c("orange", "red", "blue", "darkgreen")
+
+ggplot(pca$x) +
+  aes(PC1, PC2) +
+  geom_point(col = country_colors) +
+  geom_text(aes(label = row.names(pca$x)), 
+            col = country_colors,
+            vjust = -0.5) +
+  labs(title = "PC plot of United Kingdom Food Choices") +
+  theme_grey()
+```
+
+Finally, let's plot the variable "loadings" i.e. how the original variables contribute to the PC1
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1, row.names(pca$rotation)) +
+  geom_col() +
+  labs(title = "PC1 Plot of Individual Foods") +
+  ylab("Food Type") +
+  theme_bw()
+```
+
