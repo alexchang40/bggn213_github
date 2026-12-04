@@ -15,7 +15,7 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 
 - Class 11: [AlphaFold Structural Bioinformatics (Pt 2)](class11/class11alphafold.md)
 
-- Class 12: [Transcriptomics, RNA-Seq analysis](class11/class11.md)
+- Class 12: [Transcriptomics, RNA-Seq analysis](class12/class12.md)
 
 - Class 17: [Genome Informatics and High Throughput](class17/class17.md)
 
