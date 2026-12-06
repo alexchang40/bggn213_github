@@ -3,4 +3,8 @@ title: "Find A Gene Project"
 author: "Alex Chang"
 format: pdf
 editor: visual
+email: alc182@ucsd.edu
 ---
+ > Q1. What is the name of the protein you are interested in?
+ 
+ 
