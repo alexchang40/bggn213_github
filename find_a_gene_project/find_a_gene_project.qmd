@@ -80,4 +80,31 @@ RBP4_novel_miniopterus_schreiber      ------------------------
 > Q6.
 I used MEGA to create a phylogenetic tree of the previously referenced aligned file.
 
-[EBI results: Q6]()
+![EBI results: Q6](q6tree.png)
+
+> Q7.
+
+Load Bio3d
+
+```{r}
+library(bio3d)
+```
+
+Read the aligned FASTA sequence
+
+```{r}
+aln <- read.fasta("aligned_seq.fasta")
+```
+
+Generate the pairwise percent identity matrix and subsequent heatmap
+
+```{r}
+id <- seqidentity(aln)
+heatmap(id)
+```
+
+> Q8. 
+
+Consensus sequence has a lot of gaps, so I will use the original novel gene sequence.
+
+
