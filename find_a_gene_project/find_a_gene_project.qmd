@@ -34,53 +34,12 @@ I performed a pBLAST search against the nr database to demonstrate that the prot
 
 I picked some of the homologs from the prior pBLAST search and established a FASTA file, and ran multiple sequence alignment using CLUSTALW. 
 
-CLUSTAL multiple sequence alignment by MUSCLE (3.8)
-
-
-Human                                 MKWVWALLLLAALGSGRAERDCRVSSFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNIV
-Mink                                  MAWVWALVLLAVLGSARAERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
-Elk                                   MEWVWALVLLAALGSARAERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
-Cow                                   ------------------ERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
-Chicken                               ------------------ERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
-Panda                                 -----------------------------------SQFSGTWYAMAKKDPEGLFLQDNII
-Mole                                  MEWVWMLVVLAALGSGRAERDCRVNTFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNII
-RBP4_novel_miniopterus_schreiber      --------------------------------------------MAKKDPEGLFLQDNII
-                                                                                  ***************:
-
-Human                                 AEFSVDETGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-Mink                                  AQFSVDENGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-Elk                                   AEFSVDENGHMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-Cow                                   AEFSVDENGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-Chicken                               AEFSVDENGHMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-Panda                                 AEFSVDENGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDSAKFKMKYWGVASFLQK
-Mole                                  AEFSVDESGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-RBP4_novel_miniopterus_schreiber      AEFSVDENGQMSATAKGRVRLLNFCSNWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
-                                      *:*****.*:*************   *****************.****************
-
-Human                                 GNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEEL
-Mink                                  GNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPQVQKIVRQRQEEL
-Elk                                   GNDDHWIIDTDYETYALQYSCRLLNLDGTCADSYSFVFARDPSGFSPEVQKIVRQRQEEL
-Cow                                   GNDDHWIIDTDYETFAVQYSCRLLNLDGTCADSYSFVFARDPSGFSPEVQKIVRQRQEEL
-Chicken                               GNDDHWIIDTDYETFAVQYSCRLLNLDGTCADSYSFVFARDPSGFSPQVQKIVRQRQEEL
-Panda                                 GNDDHWIIDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEEL
-Mole                                  GHDDHWIIDTDYDTYALQYSCRLQNLDGTCADSYSFVFARDPSGLPPDVQRIVRQRQEEL
-RBP4_novel_miniopterus_schreiber      G-----------------------------------------------------------
-                                      *                                                           
-
-Human                                 CLARQYRLIVHNGYCDGRSERNLL
-Mink                                  CLARQYRLIVHNGYCDSKAEHNIL
-Elk                                   CLARQYRLIPHNGYCDGKSERNTL
-Cow                                   CLARQYRLIPHNGYCNGKSERNIL
-Chicken                               CLARQYRLIPHNGYC---------
-Panda                                 CLSRQYRLIVHNG-----------
-Mole                                  CLSRQYRMIVHNGYCDGKSERNIL
-RBP4_novel_miniopterus_schreiber      ------------------------
-
+![Clustal results:](q5clustal.png)
 
 > Q6.
 I used MEGA to create a phylogenetic tree of the previously referenced aligned file.
 
-![EBI results: Q6](q6tree.png)
+![Phylogenetic Tree of Retinol Binding Protein from Different Species](q6tree.png)
 
 > Q7.
 
@@ -111,3 +70,16 @@ Consensus sequence has a lot of gaps, so I will use the original novel gene sequ
 
 > Q9. 
 
+Generated a PDB of MS RBP4 novel using AlphaFold notebook. Resulting PDB visualized using Mol * viewer online.
+
+![AlphaFold2 Theoretical Structure](q9alphafold.png)
+
+> Q10.
+
+Performed "Target" search of ChEMBEL for MS RBP4 novel. ChEMBL reports 29 binding assays and 3 functional assays, as well as 1275 points of ligand efficiency data.
+
+https://www.ebi.ac.uk/chembl/explore/target/CHEMBL3100
+
+Looking into the binding assays yielded a manuscript in which the resaerchers tested Fenretinide derivatives that "Act as Disrupters of Interactions of Serum Retinol Binding Protein"
+
+José Angel Campos-Sandoval, Clara Redondo, Gemma K. Kinsella, Akos Pal, Geraint Jones, Gwen S. Eyre, Simon C. Hirst, John B. C. Findlay; Fenretinide Derivatives Act as Disrupters of Interactions of Serum Retinol Binding Protein (sRBP) with Transthyretin and the sRBP Receptor. J. Med. Chem. 14 July 2011; 54 (13): 4378–4387. https://doi.org/10.1021/jm200256g
