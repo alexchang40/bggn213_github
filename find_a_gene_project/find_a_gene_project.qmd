@@ -34,9 +34,50 @@ I performed a pBLAST search against the nr database to demonstrate that the prot
 
 I picked some of the homologs from the prior pBLAST search and established a FASTA file, and ran multiple sequence alignment using CLUSTALW. 
 
-![MSA results: Q5]()
+CLUSTAL multiple sequence alignment by MUSCLE (3.8)
+
+
+Human                                 MKWVWALLLLAALGSGRAERDCRVSSFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNIV
+Mink                                  MAWVWALVLLAVLGSARAERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
+Elk                                   MEWVWALVLLAALGSARAERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
+Cow                                   ------------------ERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
+Chicken                               ------------------ERDCRVSSFRVKENFDKARFAGTWYAMAKKDPEGLFLQDNIV
+Panda                                 -----------------------------------SQFSGTWYAMAKKDPEGLFLQDNII
+Mole                                  MEWVWMLVVLAALGSGRAERDCRVNTFRVKENFDKARFSGTWYAMAKKDPEGLFLQDNII
+RBP4_novel_miniopterus_schreiber      --------------------------------------------MAKKDPEGLFLQDNII
+                                                                                  ***************:
+
+Human                                 AEFSVDETGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+Mink                                  AQFSVDENGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+Elk                                   AEFSVDENGHMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+Cow                                   AEFSVDENGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+Chicken                               AEFSVDENGHMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+Panda                                 AEFSVDENGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDSAKFKMKYWGVASFLQK
+Mole                                  AEFSVDESGQMSATAKGRVRLLN---NWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+RBP4_novel_miniopterus_schreiber      AEFSVDENGQMSATAKGRVRLLNFCSNWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQK
+                                      *:*****.*:*************   *****************.****************
+
+Human                                 GNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEEL
+Mink                                  GNDDHWIVDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPQVQKIVRQRQEEL
+Elk                                   GNDDHWIIDTDYETYALQYSCRLLNLDGTCADSYSFVFARDPSGFSPEVQKIVRQRQEEL
+Cow                                   GNDDHWIIDTDYETFAVQYSCRLLNLDGTCADSYSFVFARDPSGFSPEVQKIVRQRQEEL
+Chicken                               GNDDHWIIDTDYETFAVQYSCRLLNLDGTCADSYSFVFARDPSGFSPQVQKIVRQRQEEL
+Panda                                 GNDDHWIIDTDYDTYAVQYSCRLLNLDGTCADSYSFVFSRDPNGLPPEAQKIVRQRQEEL
+Mole                                  GHDDHWIIDTDYDTYALQYSCRLQNLDGTCADSYSFVFARDPSGLPPDVQRIVRQRQEEL
+RBP4_novel_miniopterus_schreiber      G-----------------------------------------------------------
+                                      *                                                           
+
+Human                                 CLARQYRLIVHNGYCDGRSERNLL
+Mink                                  CLARQYRLIVHNGYCDSKAEHNIL
+Elk                                   CLARQYRLIPHNGYCDGKSERNTL
+Cow                                   CLARQYRLIPHNGYCNGKSERNIL
+Chicken                               CLARQYRLIPHNGYC---------
+Panda                                 CLSRQYRLIVHNG-----------
+Mole                                  CLSRQYRMIVHNGYCDGKSERNIL
+RBP4_novel_miniopterus_schreiber      ------------------------
+
 
 > Q6.
-I used EBI to create a phylogenetic tree of the previously referenced aligned file.
+I used MEGA to create a phylogenetic tree of the previously referenced aligned file.
 
 [EBI results: Q6]()
