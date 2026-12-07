@@ -5,8 +5,7 @@ format: pdf
 editor: visual
 email: alc182@ucsd.edu
 ---
-# Find a Gene Project
-
+# 
 > Q1. What is the name of the protein you are interested in?
  
 I do not have a specific protein I am interested in, so I will use human RBP4. Accession number NM_006744.4.
@@ -19,8 +18,8 @@ I performed a BLAST search against the nr/nt database, limiting the organisms to
 
 > Q3. 
 
->RBP4_novel_miniopterus_schreibersii
-MAKKDPEGLFLQDNIIAEFSVDENGQMSATAKGRVRLLNFCSNWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQKG
+Fasta:  >RBP4_novel_miniopterus_schreibersii
+        MAKKDPEGLFLQDNIIAEFSVDENGQMSATAKGRVRLLNFCSNWDVCADMVGTFTDTEDPAKFKMKYWGVASFLQKG
 
 The protein will be referred to as MS RBP4 novel for the rest of this report. It is derived from the bat species M. schreibersii.
 
