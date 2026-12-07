@@ -23,4 +23,4 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 
 - Class 19: [Pertussis Mini Project](class19/class19.md)
 
-- Find a Gene Project: [RBP4 Mini Project](find_a_gene_project.md)
+- Find a Gene Project: [RBP4 Mini Project](find_a_gene_project/find_a_gene_project.md)
