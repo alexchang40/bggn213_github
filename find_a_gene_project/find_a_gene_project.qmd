@@ -107,4 +107,7 @@ heatmap(id)
 
 Consensus sequence has a lot of gaps, so I will use the original novel gene sequence.
 
+![](Q8.png)
+
+> Q9. 
 
