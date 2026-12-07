@@ -24,8 +24,17 @@ The protein will be referred to as MS RBP4 novel for the rest of this report. It
 
 > Q4. 
 
-I performed a pBLAST serach against the nr database to demonstrate that the protein is novel.
+I performed a pBLAST search against the nr database to demonstrate that the protein is novel.
 
 [Blast results: Q4]()
 
 > Q5. 
+
+I picked some of the homologs from the prior pBLAST search and established a FASTA file, and ran multiple sequence alignment using CLUSTALW. 
+
+[MSA results: Q5]()
+
+> Q6.
+I used EBI to create a phylogenetic tree of the previously referenced aligned file.
+
+[EBI results: Q6]()
